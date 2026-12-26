@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -33,9 +34,8 @@ h2{text-align:center;font-size:clamp(2.2rem,7vw,3.6rem);font-weight:500;color:va
 .photo{min-height:250px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(145deg,#f8dce4,#a94d70);border:1px solid #e7b8c7;display:grid;place-items:center;text-align:center;color:#fff}
 .photo:nth-child(2){background:linear-gradient(145deg,#f6e8e8,#7d2547)}
 .photo:nth-child(3){background:linear-gradient(145deg,#e8aebe,#6b1939)}
-.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.photo span{position:relative;z-index:1;padding:16px;text-shadow:0 2px 10px #42112666}
-.photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3}
+.photo img{width:100%;height:100%;min-height:250px;object-fit:cover;display:block;position:absolute;inset:0}
+.photo span{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:16px;text-shadow:0 2px 10px #42112666;background:linear-gradient(transparent,#42112688)}
 .photo small{display:block;font:12px Arial,sans-serif;margin-top:8px;opacity:.9}
 .surprise{background:linear-gradient(145deg,#6b1939,#9b3d60);color:white;text-align:center}
 .surprise h2,.surprise .section-tag{color:#fff}
@@ -81,14 +81,11 @@ footer{text-align:center;padding:25px;color:#986477;font:12px Arial,sans-serif;l
   <div class="wrap">
     <div class="section-tag">Little moments, lovely memories</div>
     <h2>A tiny photo gallery</h2>
-    <p style="text-align:center;margin:-18px auto 28px;max-width:600px;line-height:1.7">Tap each frame to add a photo. Before publishing, place your pictures in the <b>photos</b> folder and update the image paths as explained in the README.</p>
+    <p style="text-align:center;margin:-18px auto 28px;max-width:600px;line-height:1.7">A few lovely moments to remember ♡</p>
     <div class="gallery">
-    <img src="photo/1.jpg" alt="Memory 1">
-    <img src="photo/2.jpg" alt="Memory 2">
-    <img src="photo/3.jpg" alt="Memory 3">
-      <label class="photo"><span>Memory No. 1<small>Tap to preview a photo</small></span><input type="file" accept="image/*" onchange="previewPhoto(this)"></label>
-      <label class="photo"><span>Memory No. 2<small>Tap to preview a photo</small></span><input type="file" accept="image/*" onchange="previewPhoto(this)"></label>
-      <label class="photo"><span>Memory No. 3<small>Tap to preview a photo</small></span><input type="file" accept="image/*" onchange="previewPhoto(this)"></label>
+      <div class="photo"><img src="photos/palak1.jpg.jpg" alt="Palak - memory 1"><span>Memory No. 1</span></div>
+      <div class="photo"><img src="photos/palak2.jpg.jpg" alt="Palak - memory 2"><span>Memory No. 2</span></div>
+      <div class="photo"><img src="photos/palak3.jpg.jpg" alt="Palak - memory 3"><span>Memory No. 3</span></div>
     </div>
   </div>
 </section>
@@ -117,14 +114,6 @@ footer{text-align:center;padding:25px;color:#986477;font:12px Arial,sans-serif;l
 <footer>MADE WITH ♡ FOR PALAK</footer>
 
 <script>
-function previewPhoto(input){
-  const file=input.files&&input.files[0]; if(!file)return;
-  const frame=input.parentElement;
-  let img=frame.querySelector('img');
-  if(!img){img=document.createElement('img');frame.appendChild(img);}
-  img.src=URL.createObjectURL(file);
-  const span=frame.querySelector('span'); if(span)span.style.opacity='0';
-}
 function revealSurprise(){
   document.getElementById('surpriseNote').classList.add('show');
   for(let i=0;i<18;i++)setTimeout(makeHeart,i*90);
