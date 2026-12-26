@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8e4">
+<title>A Birthday Surprise for Palak ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--paper:#fff8ed;--rose:#f7deda;--pink:#edb9b3;--red:#a83f32;--ink:#70443d;--gold:#c99a55}
+*{box-sizing:border-box}body{margin:0;background:#f6e3df;color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#c98d80 .7px,transparent .7px);background-size:13px 13px}
+.shell{width:min(100%,480px);min-height:100vh;margin:auto;padding:18px 17px 28px;position:relative;overflow:hidden;background:linear-gradient(145deg,#f9e9e4,#f8e6d9 55%,#f5dfdc);box-shadow:0 0 50px #9d625322}
+.screen{display:none;min-height:calc(100vh - 46px);position:relative;text-align:center;padding:24px 12px 30px;animation:fade .55s ease}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ornament{font-size:22px;color:#c18b69;letter-spacing:9px;margin-bottom:12px}.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b77b70}
+h1,h2,.script{font-family:'Cormorant Garamond',serif;font-weight:500}h1{font-size:clamp(42px,12vw,62px);line-height:.98;margin:12px 0;color:#9d5148}h2{font-size:38px;line-height:1;margin:10px 0 18px;color:#9d5148}
+p{line-height:1.7;font-size:14px}.paper{width:100%;background:rgba(255,250,241,.88);border:1px solid #e9c9ad;border-radius:5px;padding:25px 20px;box-shadow:0 12px 28px #9c5d4a16;position:relative}
+.paper:before{content:"";position:absolute;inset:7px;border:1px solid #efd9c4;pointer-events:none}
+.photo{width:190px;height:190px;object-fit:cover;border:9px solid #fffaf1;box-shadow:0 7px 22px #79483b2b;transform:rotate(-2deg);margin:12px auto 22px}.photo.wide{width:100%;height:210px;transform:none}
+button{border:0;border-radius:30px;background:linear-gradient(100deg,#b84d3e,#8f342c);color:#fff8ed;padding:14px 24px;font:600 12px 'DM Sans';letter-spacing:1px;cursor:pointer;box-shadow:0 7px 16px #9a41352b;transition:.2s}
+button:active{transform:scale(.97)}button.secondary{background:#fff8ed;color:#98544a;border:1px solid #e7c7b4;box-shadow:none}button:disabled{opacity:.4;cursor:not-allowed}
+.small{font-size:11px;color:#a77c70}.dots{display:flex;gap:7px;justify-content:center;margin:18px}.dots i{width:7px;height:7px;border-radius:50%;background:#e3b9a9}.dots i.on{background:#a84b40}
+.keypad{display:grid;grid-template-columns:repeat(3,48px);gap:9px;justify-content:center;margin:17px}.keypad button{padding:12px;background:#fffaf2;color:#98544a;border:1px solid #e7cbb8;box-shadow:none}
+.code{letter-spacing:12px;font-size:22px;min-height:30px;color:#9d5148}.balloon{display:inline-block;font-size:44px;animation:float 2.6s ease-in-out infinite}.balloon:nth-child(2){animation-delay:.5s}.balloon:nth-child(3){animation-delay:1s}
+@keyframes float{50%{transform:translateY(-15px) rotate(5deg)}}.cake{font-size:86px;filter:drop-shadow(0 7px 5px #9c5d4a22);margin:10px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.gallery img{width:100%;height:150px;object-fit:cover;padding:6px;background:#fffaf2;box-shadow:0 5px 13px #71483a22}.gallery img:nth-child(odd){transform:rotate(-2deg)}.gallery img:nth-child(even){transform:rotate(2deg)}
+.letter{text-align:left;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.55}.question{display:grid;gap:9px;margin:16px 0}.question button{background:#fffaf2;color:#8c5148;border:1px solid #e8cbb8;box-shadow:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.tile{height:67px;border-radius:10px;background:#f1d9c6;color:#a34d40;font-size:24px;display:grid;place-items:center;cursor:pointer;border:1px solid #e5c3a9}.tile.open,.tile.matched{background:#fffaf2}
+.final-heart{font-size:62px;animation:beat 1.2s infinite}@keyframes beat{50%{transform:scale(1.12)}}footer{font-size:10px;letter-spacing:2px;color:#b78a7e;margin-top:22px}#toast{min-height:20px;color:#a34b40;font-size:12px}
+#adminOpen{position:fixed;right:12px;bottom:12px;z-index:20;border-radius:50%;width:48px;height:48px;padding:0;font-size:20px;background:#8f342c}
+#adminPanel{display:none;position:fixed;z-index:30;inset:0;background:#241513bb;overflow:auto;padding:16px}
+.adminCard{max-width:520px;margin:12px auto;background:#fff8ed;border-radius:16px;padding:20px;color:#70443d;box-shadow:0 15px 50px #0005}
+.adminCard h2{font-size:30px}.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminField{display:flex;flex-direction:column;gap:5px;margin:10px 0}.adminField.full{grid-column:1/-1}
+.adminField label{font-size:11px;font-weight:600;letter-spacing:.5px}.adminField input,.adminField textarea{width:100%;border:1px solid #dfbfae;border-radius:8px;padding:10px;background:#fffdf8;color:#70443d;font:14px 'DM Sans'}.adminField textarea{min-height:90px;resize:vertical}
+.adminActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.adminActions button{flex:1;min-width:130px}.adminNote{font-size:11px;line-height:1.5;color:#956d62}.screenEditorDetails{margin:16px 0;padding:12px;border:1px solid #e7c7b4;border-radius:12px;background:#fffaf2}.screenEditorDetails summary{cursor:pointer;font-weight:600;padding:5px}.fileList{font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:390px){.adminGrid{grid-template-columns:1fr}.adminField.full{grid-column:auto}}
+@media(max-height:700px){.screen{padding-top:12px;padding-bottom:16px}.photo{width:145px;height:145px}.photo.wide{height:165px}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="screen active" id="s1">
+ <div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s1Kicker">A little surprise is waiting</div>
+ <h1 id="s1Title">Before you<br><i>enter...</i></h1>
+ <div class="paper"><p class="script" style="font-size:24px;margin:0">Do you know the secret?</p><p class="small" id="s1Description">Enter your special code to unlock your birthday surprise.</p>
+ <div class="code" id="code">••••</div><div class="keypad" id="keypad"></div><div id="toast"></div></div><footer>MADE WITH LOVE ♡</footer>
+</section>
+<section class="screen" id="s2"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s2Kicker">The wait is over</div><h1 id="s2Title">It's your<br><i>special day!</i></h1><p id="s2Description">Every little moment deserves to be celebrated.</p><div style="font-size:40px;margin:22px">🎀 🌷 🦋</div><button id="s2Button" onclick="go(3)">Tap to begin ♡</button><footer>A DAY MADE JUST FOR YOU</footer></section>
+<section class="screen" id="s3"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s3Kicker">A little celebration</div><div style="display:flex;gap:24px;margin:15px"><span class="balloon">🎈</span><span class="balloon">🎈</span><span class="balloon">🎈</span></div><h2 id="s3Title">Pop the<br><i>Balloons!</i></h2><p id="s3Description">Tap each balloon to reveal a little wish.</p><div id="balloons" style="display:flex;gap:18px;margin:22px;font-size:45px"></div><p id="wish" class="script" style="font-size:23px;min-height:35px"></p><button id="balloonNext" onclick="go(4)" disabled>Continue</button></section>
+<section class="screen" id="s4"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s4Kicker">Make a wish</div><h2 id="s4Title">It's your<br><i>surprise!</i></h2><div class="cake">🎂</div><p id="s4Description">May your day be filled with laughter, love and beautiful memories.</p><button id="s4Button" onclick="go(5)">See your memories ♡</button></section>
+<section class="screen" id="s5"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s5Kicker">Little moments, big memories</div><h2 id="s5Title">A few of my<br><i>favourites</i></h2><div class="gallery" id="gallery"><img src="assets/palak1.jpg" alt="Memory one"><img src="assets/palak2.jpg" alt="Memory two"><img src="assets/palak3.jpg" alt="Memory three"></div><p class="small" id="s5Description">Every picture holds a little piece of happiness.</p><button id="s5Button" onclick="go(6)">Continue ♡</button></section>
+<section class="screen" id="s6"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s6Kicker">Something from the heart</div><h2 id="s6Title">A Little<br><i>Letter for You</i></h2><div class="paper letter" id="letter"><div class="kicker">A LITTLE NOTE</div><p>Dear Palak,</p><p>On your special day, I just want you to know how much happiness you bring into the world. I hope this new year of your life gives you countless reasons to smile, beautiful memories to cherish, and dreams that come true.</p><p>Keep being your wonderful self. You deserve all the good things life has to offer.</p><p style="text-align:right">With lots of love, ♡</p></div><button id="s6Button" onclick="go(7)">Continue ♡</button></section>
+<section class="screen" id="s7"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s7Kicker">One little question</div><h2 id="s7Title">How well do<br><i>you know joy?</i></h2><div class="paper"><p class="script" id="s7Question" style="font-size:25px">What makes you happiest?</p><div class="question"><button onclick="answer(this)">♡ Spending time with loved ones</button><button onclick="answer(this)">♡ Getting little surprises</button><button onclick="answer(this)">♡ Laughing until I can't anymore</button></div><p id="answerText" class="small"></p></div><button id="s7Button" onclick="go(8)">Continue ♡</button></section>
+<section class="screen" id="s8"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s8Kicker">A tiny memory game</div><h2 id="s8Title">Flip and<br><i>Match</i></h2><p id="s8Description">Find all the matching birthday pairs!</p><div class="cards" id="game"></div><p id="gameStatus" class="small">Matched: 0 / 4</p><button id="gameNext" onclick="go(9)" disabled>Continue ♡</button></section>
+<section class="screen" id="s9"><div class="ornament">✿ ✧ ❀</div><div class="kicker" id="s9Kicker">The moment you've been waiting for</div><h2 id="s9Title">It's Your<br><i>Birthday!</i></h2><img class="photo wide" id="finalPhoto" src="assets/palak3.jpg" alt="Birthday girl"><div class="paper"><div class="final-heart">♡</div><h1 id="finalHeading" style="font-size:49px">Happy Birthday<br>Palak!</h1><p id="finalMessage">May your life always be as beautiful as your heart. Keep shining, keep smiling and never stop being you.</p><p class="script" style="font-size:24px">Wishing you endless happiness ✨</p></div><button onclick="restart()" style="margin-top:18px">↻ Replay the surprise</button><footer>MADE ESPECIALLY FOR YOU ♡</footer></section>
+</main>
+<button id="adminOpen" aria-label="Open admin editor" title="Admin editor">⚙</button>
+<div id="adminPanel"><div class="adminCard">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="kicker">Private editing area</div><h2 style="margin:5px 0">Birthday Editor ♡</h2></div><button class="secondary" onclick="closeAdmin()">Close</button></div>
+ <p class="adminNote">Edit the fields below. The preview updates immediately. Save Draft keeps changes in this browser; Export Website creates a publish-ready HTML file.</p>
+ <details class="screenEditorDetails" open>
+  <summary>Advanced: edit each screen</summary>
+  <p class="adminNote">Edit headings, descriptions, questions and button labels for the 9 screens. Use a new line in a heading to split it across two lines.</p>
+  <div id="screenEditor" class="adminGrid"></div>
+ </details>
+ <div class="adminGrid">
+  <div class="adminField"><label>Birthday name</label><input id="fName" maxlength="35"></div>
+  <div class="adminField"><label>Birthday unlock code (4 digits)</label><input id="fCode" inputmode="numeric" maxlength="4"></div>
+  <div class="adminField full"><label>Welcome heading / short line</label><input id="fWelcome" maxlength="90"></div>
+  <div class="adminField full"><label>Birthday final message</label><textarea id="fFinal" maxlength="500"></textarea></div>
+  <div class="adminField full"><label>Letter text (use a blank line between paragraphs)</label><textarea id="fLetter" maxlength="1800"></textarea></div>
+  <div class="adminField full"><label>Upload memory photos (select up to 8)</label><input id="fPhotos" type="file" accept="image/*" multiple><div id="photoList" class="fileList"></div></div>
+  <div class="adminField full"><label>Upload background music (MP3, M4A, or WAV)</label><input id="fMusic" type="file" accept="audio/*"><div id="musicList" class="fileList"></div></div>
+  <div class="adminField"><label>Background colour</label><input id="fBg" type="color"></div>
+  <div class="adminField"><label>Accent colour</label><input id="fAccent" type="color"></div>
+ </div>
+ <div class="adminActions"><button onclick="saveDraft()">Save Draft</button><button onclick="exportWebsite()">Export Website</button><button class="secondary" onclick="resetEditor()">Reset Editor</button></div>
+ <p id="adminStatus" class="adminNote" aria-live="polite"></p>
+ <p class="adminNote"><b>Publishing:</b> After export, upload the downloaded <code>index.html</code> to your GitHub repository and replace the old one. Keep your <code>assets</code> folder if you still use its files.</p>
+ <p class="adminNote"><b>Privacy note:</b> This PIN is a simple access screen, not strong security. Anyone who can inspect the website's source code may find it. Do not put private or sensitive information in this page.</p>
+</div></div>
+<audio id="bgMusic" src="assets/music.m4a" loop preload="none"></audio>
+<script>
+const ADMIN_PIN = "2007";
+const DEFAULTS = {
+ name:"Palak", secretCode:"2612", welcome:"special day!", finalMessage:"May your life always be as beautiful as your heart. Keep shining, keep smiling and never stop being you.",
+ letter:"Dear Palak,\n\nOn your special day, I just want you to know how much happiness you bring into the world. I hope this new year of your life gives you countless reasons to smile, beautiful memories to cherish, and dreams that come true.\n\nKeep being your wonderful self. You deserve all the good things life has to offer.\n\nWith lots of love, ♡",
+ photos:["assets/palak1.jpg","assets/palak2.jpg","assets/palak3.jpg"], music:"assets/music.m4a", bg:"#f6e3df", accent:"#a83f32",
+ screenTexts:{
+  s1Kicker:"A little surprise is waiting",s1Title:"Before you\\nenter...",s1Description:"Enter your special code to unlock your birthday surprise.",
+  s2Kicker:"The wait is over",s2Title:"It's your\\nspecial day!",s2Description:"Every little moment deserves to be celebrated.",s2Button:"Tap to begin ♡",
+  s3Kicker:"A little celebration",s3Title:"Pop the\\nBalloons!",s3Description:"Tap each balloon to reveal a little wish.",balloonNext:"Continue",
+  s4Kicker:"Make a wish",s4Title:"It's your\\nsurprise!",s4Description:"May your day be filled with laughter, love and beautiful memories.",s4Button:"See your memories ♡",
+  s5Kicker:"Little moments, big memories",s5Title:"A few of my\\nfavourites",s5Description:"Every picture holds a little piece of happiness.",s5Button:"Continue ♡",
+  s6Kicker:"Something from the heart",s6Title:"A Little\\nLetter for You",s6Button:"Continue ♡",
+  s7Kicker:"One little question",s7Title:"How well do\\nyou know joy?",s7Question:"What makes you happiest?",s7Button:"Continue ♡",
+  s8Kicker:"A tiny memory game",s8Title:"Flip and\\nMatch",s8Description:"Find all the matching birthday pairs!",gameNext:"Continue ♡",
+  s9Kicker:"The moment you've been waiting for",s9Title:"It's Your\\nBirthday!"
+ }
+};
+const EMBEDDED_SETTINGS = null;
+let settings = loadSettings(), entered="",popped=0,matched=0,first=null,lock=false, photoFiles=[],musicFile=null;
+function loadSettings(){try{return {...DEFAULTS,...(EMBEDDED_SETTINGS||{}),...(JSON.parse(localStorage.getItem("palakBirthdaySettings")||"{}"))}}catch(e){return {...DEFAULTS,...(EMBEDDED_SETTINGS||{})}}}
+
+const SCREEN_FIELDS = [
+ ["s1Kicker","Screen 1 — small heading","text"],["s1Title","Screen 1 — main heading","textarea"],["s1Description","Screen 1 — description","textarea"],
+ ["s2Kicker","Screen 2 — small heading","text"],["s2Title","Screen 2 — main heading","textarea"],["s2Description","Screen 2 — description","textarea"],["s2Button","Screen 2 — button","text"],
+ ["s3Kicker","Screen 3 — small heading","text"],["s3Title","Screen 3 — main heading","textarea"],["s3Description","Screen 3 — description","textarea"],["balloonNext","Screen 3 — button","text"],
+ ["s4Kicker","Screen 4 — small heading","text"],["s4Title","Screen 4 — main heading","textarea"],["s4Description","Screen 4 — description","textarea"],["s4Button","Screen 4 — button","text"],
+ ["s5Kicker","Screen 5 — small heading","text"],["s5Title","Screen 5 — main heading","textarea"],["s5Description","Screen 5 — description","textarea"],["s5Button","Screen 5 — button","text"],
+ ["s6Kicker","Screen 6 — small heading","text"],["s6Title","Screen 6 — main heading","textarea"],["s6Button","Screen 6 — button","text"],
+ ["s7Kicker","Screen 7 — small heading","text"],["s7Title","Screen 7 — main heading","textarea"],["s7Question","Screen 7 — question","textarea"],["s7Button","Screen 7 — button","text"],
+ ["s8Kicker","Screen 8 — small heading","text"],["s8Title","Screen 8 — main heading","textarea"],["s8Description","Screen 8 — instructions","textarea"],["gameNext","Screen 8 — button","text"],
+ ["s9Kicker","Screen 9 — small heading","text"],["s9Title","Screen 9 — main heading","textarea"]
+];
+function buildScreenEditor(){
+ const host=document.getElementById("screenEditor");
+ if(!host || host.children.length)return;
+ SCREEN_FIELDS.forEach(([key,label,type])=>{
+  const wrap=document.createElement("div");wrap.className="adminField full";
+  const lab=document.createElement("label");lab.textContent=label;
+  const input=document.createElement(type==="textarea"?"textarea":"input");
+  input.id="screen_"+key;
+  input.addEventListener("input",()=>{settings=readForm();applySettings();});
+  wrap.append(lab,input);host.append(wrap);
+ });
+}
+function applyScreenTexts(){
+ const values={...DEFAULTS.screenTexts,...(settings.screenTexts||{})};
+ SCREEN_FIELDS.forEach(([key])=>{
+  const el=document.getElementById(key);
+  if(!el)return;
+  const value=values[key] || (key==="balloonNext" || key==="gameNext" ? el.textContent : "");
+  if(el.tagName==="BUTTON" || ["s1Description","s2Description","s3Description","s4Description","s5Description","s7Question","s8Description"].includes(key)) el.textContent=value;
+  else el.innerHTML=escapeHTML(value).replace(/\n/g,"<br>");
+ });
+}
+
+function applySettings(){
+ document.documentElement.style.setProperty('--red',settings.accent);document.body.style.background=settings.bg;
+ document.querySelector('.shell').style.background=`linear-gradient(145deg,#f9e9e4,${settings.bg} 55%,#f5dfdc)`;
+ document.querySelector('#s2 h1').innerHTML=`It's your<br><i>${escapeHTML(settings.welcome)}</i>`;
+ applyScreenTexts();
+ document.getElementById('finalHeading').innerHTML=`Happy Birthday<br>${escapeHTML(settings.name)}!`;
+ document.getElementById('finalMessage').textContent=settings.finalMessage;
+ const paras=settings.letter.split(/\n\s*\n/).map(x=>`<p>${escapeHTML(x).replace(/\n/g,"<br>")}</p>`).join("");
+ document.getElementById('letter').innerHTML=`<div class="kicker">A LITTLE NOTE</div>${paras}`;
+ const pics=settings.photos&&settings.photos.length?settings.photos:DEFAULTS.photos;
+ document.getElementById('gallery').innerHTML=pics.slice(0,8).map((src,i)=>`<img src="${src}" alt="Memory ${i+1}">`).join("");
+ document.getElementById('finalPhoto').src=pics[Math.min(2,pics.length-1)]||DEFAULTS.photos[2];
+ document.getElementById('bgMusic').src=settings.music||DEFAULTS.music;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+applySettings();
+const codeEl=document.getElementById('code'),toast=document.getElementById('toast'),keypad=document.getElementById('keypad');
+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(v==='⌫')entered=entered.slice(0,-1);else if(v==='✓'){if(entered===settings.secretCode)go(2);else{toast.textContent='Not quite! Try again ♡';entered='';}}else if(entered.length<4)entered+=v;codeEl.textContent=entered.padEnd(4,'•');};keypad.appendChild(b)});
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n===3)initBalloons();if(n===8)initGame();if(n===3)startMusic();}
+function startMusic(){let a=document.getElementById('bgMusic');if(a)a.play().catch(()=>{});}
+function initBalloons(){if(document.getElementById('balloons').children.length)return;['A day full of smiles','You are so special','You deserve the best'].forEach(w=>{let s=document.createElement('span');s.textContent='🎈';s.style.cursor='pointer';s.onclick=()=>{if(s.textContent==='🎈'){s.textContent='💗';popped++;document.getElementById('wish').textContent=w;if(popped===3)document.getElementById('balloonNext').disabled=false;}};document.getElementById('balloons').appendChild(s);});}
+function answer(btn){document.querySelectorAll('.question button').forEach(b=>b.style.background='#fffaf2');btn.style.background='#f4ded5';document.getElementById('answerText').textContent='That sounds like a beautiful kind of happiness. ♡';}
+function initGame(){if(document.getElementById('game').children.length)return;let vals=['🎂','💌','🌷','🎁','🎂','💌','🌷','🎁'];vals.sort(()=>Math.random()-.5);vals.forEach(v=>{let t=document.createElement('div');t.className='tile';t.textContent='?';t.dataset.value=v;t.onclick=()=>{if(lock||t.classList.contains('open')||t.classList.contains('matched'))return;t.textContent=v;t.classList.add('open');if(!first){first=t;return;}if(first.dataset.value===v){first.classList.add('matched');t.classList.add('matched');matched++;document.getElementById('gameStatus').textContent=`Matched: ${matched} / 4`;first=null;if(matched===4)document.getElementById('gameNext').disabled=false;}else{lock=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';t.textContent='?';old.classList.remove('open');t.classList.remove('open');lock=false;},700);}};document.getElementById('game').appendChild(t);});}
+function restart(){entered='';popped=0;matched=0;first=null;lock=false;['balloons','game'].forEach(id=>document.getElementById(id).innerHTML='');document.getElementById('balloonNext').disabled=true;document.getElementById('gameNext').disabled=true;codeEl.textContent='••••';go(1);}
+const adminPanel=document.getElementById('adminPanel');
+document.getElementById('adminOpen').onclick=()=>{const attempt=prompt("Enter Admin PIN");if(attempt!==ADMIN_PIN){if(attempt!==null)alert("Incorrect PIN.");return;}openAdmin();};
+function openAdmin(){adminPanel.style.display='block';fillForm();}
+function closeAdmin(){adminPanel.style.display='none';}
+function fillForm(){
+ buildScreenEditor();
+ SCREEN_FIELDS.forEach(([key])=>{const el=document.getElementById("screen_"+key);if(el)el.value=(settings.screenTexts||DEFAULTS.screenTexts)[key]||"";});
+ fName.value=settings.name;fCode.value=settings.secretCode;fWelcome.value=settings.welcome;fFinal.value=settings.finalMessage;fLetter.value=settings.letter;fBg.value=settings.bg;fAccent.value=settings.accent;
+ photoList.textContent=(settings.photos||[]).length+" photo(s) currently selected.";musicList.textContent="Current music: "+(settings.music||"None");
+}
+function readForm(){
+ const screenTexts={...DEFAULTS.screenTexts,...(settings.screenTexts||{})};
+ SCREEN_FIELDS.forEach(([key])=>{const el=document.getElementById("screen_"+key);if(el)screenTexts[key]=el.value;});
+ return {...settings,screenTexts,name:fName.value.trim()||"Palak",secretCode:/^\d{4}$/.test(fCode.value)?fCode.value:settings.secretCode,welcome:fWelcome.value.trim(),finalMessage:fFinal.value,letter:fLetter.value,bg:fBg.value,accent:fAccent.value};}
+function updatePreview(){settings=readForm();applySettings();}
+['fName','fCode','fWelcome','fFinal','fLetter','fBg','fAccent'].forEach(id=>document.getElementById(id).addEventListener('input',updatePreview));
+fPhotos.addEventListener('change',async e=>{const files=[...e.target.files].slice(0,8);if(!files.length)return;photoFiles=files;const data=await Promise.all(files.map(file=>fileToDataURL(file)));settings.photos=data;applySettings();photoList.textContent=files.length+" new photo(s) ready. Save Draft or Export Website to keep them.";});
+fMusic.addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;musicFile=file;settings.music=await fileToDataURL(file);applySettings();musicList.textContent="New music ready: "+file.name+" — save or export to keep it.";});
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+function saveDraft(){settings=readForm();try{localStorage.setItem('palakBirthdaySettings',JSON.stringify(settings));document.getElementById('adminStatus').textContent="Draft saved in this browser. Export Website to publish these changes for everyone."; }catch(e){document.getElementById('adminStatus').textContent="Browser storage is full. Export Website instead.";}}
+function exportWebsite(){
+ settings=readForm();
+ const cloned=document.documentElement.cloneNode(true);
+ cloned.querySelector('#adminPanel').style.display='none';
+ cloned.querySelector('#adminStatus').textContent='';
+ const source='<!doctype html>\n'+cloned.outerHTML;
+ const embedded=JSON.stringify(settings).replace(/</g,'\\u003c');
+ const updated=source.replace('const EMBEDDED_SETTINGS = null;','const EMBEDDED_SETTINGS = '+embedded+';');
+ const blob=new Blob([updated],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ document.getElementById('adminStatus').textContent="Your updated index.html has been exported. Upload it to GitHub to publish the changes.";
+}
+function resetEditor(){if(!confirm("Reset editor fields to the original birthday settings?"))return;settings={...DEFAULTS};localStorage.removeItem('palakBirthdaySettings');photoFiles=[];musicFile=null;applySettings();fillForm();document.getElementById('adminStatus').textContent="Original settings restored in this browser. Export to publish."; }
+</script>
+</body></html>
